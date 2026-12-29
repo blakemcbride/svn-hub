@@ -5,6 +5,10 @@
 
 (function () {
 
+    //  The form must never submit itself (the code below handles it).  Done here rather than
+    //  with an inline onsubmit= attribute, which the Content-Security-Policy blocks.
+    document.getElementById('password').form.addEventListener('submit', e => e.preventDefault());
+
     // The reset code the user just signed in with authorizes the change.
     const code = Utils.getData('resetCredential') || '';
 

@@ -181,3 +181,10 @@ src/main/backend/DB.sqlite
 
 # Code-RAG local index files (written by bld; machine-local, not part of the project)
 CLAUDE.local.md
+
+# Unpacked from libs/Kiss.jar by bld
+/src/main/.kiss-manifest
+/src/main/frontend/kiss/
+/src/main/frontend/lib/ag-grid-community.min.noStyle.js
+/src/main/frontend/lib/ckeditor.js
+/AI/KnowledgeBase.md

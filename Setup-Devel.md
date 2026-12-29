@@ -289,8 +289,8 @@ feeds the Insights/statistics screens.
   and reload** while Tomcat runs — just save and re-issue the request. No restart.
 - **Front-end** files under `src/main/frontend/` are served as static assets —
   **just reload the browser** (do a hard refresh to bypass cache).
-- **Framework / precompiled code** under `src/main/core/` and
-  `src/main/precompiled/` is compiled by `bld` and needs a **rebuild + restart**
+- **Precompiled code** under `src/main/precompiled/` is compiled by `bld` and needs a
+  **rebuild + restart**
   (`./bld stop-backend && ./bld start-backend`, or restart `./bld develop`).
 - Useful helper scripts in the project root: `./view-log` (tail the server log),
   `./is-tomcat-running`, `./kill-tomcat` (force-kill a stuck Tomcat),

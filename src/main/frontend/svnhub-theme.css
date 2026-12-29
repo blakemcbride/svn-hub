@@ -246,8 +246,8 @@
     --copper: #445aa8;
     --copper-deep: #2f3d78;
     --copper-soft: #dbe1f4;
-    /* RGB triple of --copper, for the framework search-input clear glow (kiss --glow-color). */
-    --glow-color: 68, 90, 168;
+    /* RGB triple of --copper, for the framework search-input clear glow (kiss --kiss-glow-color). */
+    --kiss-glow-color: 68, 90, 168;
     --teal: #1f5d57;
     --teal-soft: #c5dcd8;
     --plum: #6b2c4e;
@@ -4958,9 +4958,9 @@ input[type=button].admin-side-btn.active {
     }
 }
 
-.popup-content,
-.msg-modal-content,
-.wmsg-modal-content {
+.kiss-popup-content,
+.kiss-msg-modal-content,
+.kiss-wmsg-modal-content {
     display: flex;
     flex-direction: column;
     max-height: 90vh;
@@ -5128,15 +5128,15 @@ input[type=button].admin-side-btn.active {
     opacity: var(--tilt-glare-opacity);
 }
 
-.popup-content.t-modal {
+.kiss-popup-content.t-modal {
     transform: translate(-50%, -50%) scale(var(--modal-scale));
 }
 
-.popup-content.t-modal.is-open {
+.kiss-popup-content.t-modal.is-open {
     transform: translate(-50%, -50%) scale(1);
 }
 
-.popup-content.t-modal.is-closing {
+.kiss-popup-content.t-modal.is-closing {
     transform: translate(-50%, -50%) scale(var(--modal-scale-close));
 }
 
@@ -5174,8 +5174,8 @@ input[type=button].admin-side-btn.active {
 }
 
 /* Title reads as a plain heading on the card surface — no black title bar. */
-.popup-header,
-.msg-modal-header {
+.kiss-popup-header,
+.kiss-msg-modal-header {
     flex: 0 0 auto;
     padding: 20px 24px 6px;
     color: var(--ink);
@@ -5189,14 +5189,14 @@ input[type=button].admin-side-btn.active {
     letter-spacing: -0.01em;
 }
 
-.popup-content.popup-not-draggable .popup-header {
+.kiss-popup-content.popup-not-draggable .kiss-popup-header {
     cursor: default !important;
 }
 
 /* Body flexes and scrolls so action buttons never clip out of the bottom.
    height is forced auto to override the inline fixed height Kiss copies from
    the popup's height="..." attribute (see Utils.js popup_open). */
-.popup-body {
+.kiss-popup-body {
     flex: 1 1 auto;
     min-height: 0;
     height: auto !important;
@@ -5205,24 +5205,24 @@ input[type=button].admin-side-btn.active {
     box-sizing: border-box;
 }
 
-.popup-background,
-.msg-modal {
+.kiss-popup-background,
+.kiss-msg-modal {
     background-color: rgba(28, 26, 22, 0.42);
 }
 
-.popup-background.t-modal-backdrop,
-.msg-modal.t-modal-backdrop {
+.kiss-popup-background.t-modal-backdrop,
+.kiss-msg-modal.t-modal-backdrop {
     background-color: rgba(28, 26, 22, 0);
     transition: background-color var(--modal-open-dur) var(--modal-ease);
 }
 
-.popup-background.t-modal-backdrop.is-open,
-.msg-modal.t-modal-backdrop.is-open {
+.kiss-popup-background.t-modal-backdrop.is-open,
+.kiss-msg-modal.t-modal-backdrop.is-open {
     background-color: rgba(28, 26, 22, 0.42);
 }
 
-.popup-background.t-modal-backdrop.is-closing,
-.msg-modal.t-modal-backdrop.is-closing {
+.kiss-popup-background.t-modal-backdrop.is-closing,
+.kiss-msg-modal.t-modal-backdrop.is-closing {
     background-color: rgba(28, 26, 22, 0);
     transition-duration: var(--modal-close-dur);
 }
@@ -10136,7 +10136,7 @@ input[type=password].input-bad {
     display: none;
 }
 
-[data-popup-close-button="true"] .popup-header {
+[data-popup-close-button="true"] .kiss-popup-header {
     position: relative;
     padding-right: 66px;
 }

@@ -152,7 +152,7 @@ v2 -> v3   RegenerateRepoAuthUpgrader  (rewrite each repo's svnserve auth so pub
 > `CURRENT_RECORD_VERSION` ↔ upgrader registry must change in the same commit.
 > Both `validate()` methods fail fast at startup; `RegistryTest` checks them.
 
-> **Build ordering:** `buildSystem()` and `jar(true)` in `Tasks.java` compile
+> **Build ordering:** the build (`KissTasks`, in `Kiss.jar`) compiles
 > `src/main/precompiled` *before* `src/test/core`, so tests that reference
 > precompiled classes (e.g. `RegistryTest`, `SvnLogParserTest`) build cleanly.
 > `./bld clean && ./bld build` works with no manual bootstrap step.

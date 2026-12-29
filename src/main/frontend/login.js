@@ -5,6 +5,12 @@
 
 (function () {
 
+    //  The forms must never submit themselves (the code below handles them).  Done here rather than
+    //  with an inline onsubmit= attribute, which the Content-Security-Policy blocks.
+    document.querySelectorAll('.auth-form').forEach(function (form) {
+        form.addEventListener('submit', e => e.preventDefault());
+    });
+
     //  Reaching the login screen ends any existing session so a fresh login is required
     //  (e.g. when the user backs into it from inside the app).
     Server.clearSession();

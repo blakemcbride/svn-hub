@@ -14,25 +14,22 @@ A self-hosted, GitHub-like web service built on the Kiss framework, but backed b
 See `Plan.md` (repo root) for the original design. `AI/KnowledgeBase.md` is the Kiss
 framework reference — read it before changing framework code.
 
-## Relationship to the Kiss framework (upstream sync)
-- The canonical upstream is Blake's local Kiss checkout. SvnHub's shared framework
-  tree — `src/main/frontend/kiss/`, `src/main/core/org/kissweb/`, `bld`, and
-  `AI/KnowledgeBase.md` — is kept **byte-identical** to that upstream. The sole
-  intentional code exception is `Tasks.java`, whose `libs()` adds the SVNKit
-  dependency block. `AI/KnowledgeBase.md` must be identical in both repos and hold
-  only generic Kiss-framework material; anything SvnHub-specific goes in this file.
-- Generic improvements that arrive through SvnHub (including contributor PRs) are
-  **upstreamed** to canonical Kiss, not kept only here. Application-specific values
-  must be parameterized out of the framework and supplied from the app layer.
-- **Re-audit every contributor PR for framework drift** before it lands: `diff -rq`
-  the two `kiss/` trees, confirm no app name or brand value leaked into `kiss/`, and
-  upstream any legitimately-generic additions. (Commit `26751a6` slipped 9 generic
-  framework edits plus one hardcoded brand color into `kiss/`; both were reconciled
-  afterward.)
+## Relationship to the Kiss framework
+- Kiss is `libs/Kiss.jar`; its source is Blake's local Kiss checkout. `src/main/frontend/kiss/`,
+  Kiss's files in `src/main/frontend/lib/` and `AI/KnowledgeBase.md` are unpacked from the jar by
+  `bld` and are not in git (after a fresh clone run `./bld libs`). Never edit them. To upgrade Kiss,
+  run `./upgrade-kiss <this directory>` in the Kiss checkout.
+- `src/main/precompiled/Tasks.java` has only what is particular to SvnHub: the port block and the
+  SVNKit libraries. Anything SvnHub-specific in the documentation goes in this file.
+- Generic improvements that arrive through SvnHub (including contributor PRs) go into Kiss itself,
+  then come back in a new `Kiss.jar`. Application-specific values must be parameterized out of the
+  framework and supplied from the app layer.
+- `svnhub-theme.css` restyles Kiss's popups and message boxes through Kiss's own class names
+  (`.kiss-popup-content`, `.kiss-msg-modal`, ...); check them after a Kiss upgrade.
 - **Brand values ride framework variables:** the framework exposes neutral-defaulted
   hooks and SvnHub supplies its specifics from `svnhub-theme.css`. Example: the Kiss
-  search-input clear-glow reads a `--glow-color` CSS variable (neutral default in
-  `kiss/Utils.css`); SvnHub sets `--glow-color: 68, 90, 168` (its `--copper` accent)
+  search-input clear-glow reads a `--kiss-glow-color` CSS variable (neutral default in
+  `kiss/Utils.css`); SvnHub sets `--kiss-glow-color: 68, 90, 168` (its `--copper` accent)
   in `svnhub-theme.css`.
 
 ## Locked-in architecture decisions

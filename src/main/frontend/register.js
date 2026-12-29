@@ -5,6 +5,10 @@
 
 (function () {
 
+    //  The form must never submit itself (the code below handles it).  Done here rather than
+    //  with an inline onsubmit= attribute, which the Content-Security-Policy blocks.
+    document.getElementById('email').form.addEventListener('submit', e => e.preventDefault());
+
     async function doRegister() {
         if ($$('email').isError('Email'))
             return;
